@@ -171,6 +171,12 @@ function updatePrompt() {
 
 function collect() {
   const { player, quest } = game;
+  if (game.waypoint && Math.hypot(game.waypoint.x - player.x, game.waypoint.y - player.y) < 56) {
+    burst(game.waypoint.x, game.waypoint.y, "#ffd94d", 20, 150);
+    game.waypoint = null;
+    sfx.pickup();
+    toast("✦ Waypoint reached — click the world to set another", 2.6);
+  }
   for (const l of game.tideLanterns) {
     if (!l.taken && Math.hypot(l.x - player.x, l.y - player.y) < 62) {
       l.taken = true;
